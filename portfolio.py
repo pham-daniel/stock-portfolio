@@ -5,7 +5,7 @@ def get_individual_holdings(trade_context):
     ret, data = trade_context.position_list_query()
     if ret == RET_OK:
         return pd.DataFrame({
-        "Symbol": data["code"],
+        "Symbol": data["code"].str[3:],
         "Current Price": data["average_cost"].round(2),
         "Qty": data["qty"],
         "Market Value": data["market_val"],
