@@ -12,7 +12,7 @@ deal_id INTEGER PRIMARY KEY,
 trade_side TEXT,
 code TEXT,
 qty INTEGER,
-price DECIMAL,
+change DECIMAL,
 timestamp TEXT
 );
 """)
@@ -24,7 +24,16 @@ start_date = datetime.strptime("2024-1-1", "%Y-%m-%d").date()
 while start_date < end_date:
     ret, data = trade_context.history_deal_list_query(start=str(end_date-timedelta(days=180)),end=str(end_date))
     if ret == RET_OK and data.shape[0] > 0:
-        print(data)
+        entry = pd.DataFrame({
+            "deal_id": data["deal_id"],
+            "trade_side": data["trd_side"],
+            "code": data["code"].str[3:],
+            "qty": data["qty"],
+            "change": (data["qty"] * data["price"]).round(2),
+            "timestamp": data["create_time"]
+        })
+        
+        print(entry)
     elif ret == RET_ERROR:
         print('history_deal_list_query error: ', data)
         break
