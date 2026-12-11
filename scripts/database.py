@@ -17,6 +17,17 @@ timestamp TEXT
 );
 """)
 
+conn = sqlite3.connect("historical_transactions.db")
+cursor = conn.cursor()
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS funding_history(
+id INTEGER PRIMARY KEY,
+funding_side TEXT,
+amount DECIMAL,
+date TEXT
+);
+""")
+
 trade_context = OpenSecTradeContext(filter_trdmarket=TrdMarket.US, host="127.0.0.1",port=11111)
 end_date = date.today()
 start_date = datetime.strptime("2024-1-1", "%Y-%m-%d").date()
