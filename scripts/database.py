@@ -45,6 +45,10 @@ while start_date < end_date:
         })
         
         existing_ids = pd.read_sql("SELECT deal_id FROM past_transactions", conn)["deal_id"]
+        
+        if existing_ids.empty:
+            break
+        
         new_rows = entry[~entry["deal_id"].isin(existing_ids)]
         
         new_rows.to_sql(
@@ -57,6 +61,7 @@ while start_date < end_date:
     elif ret == RET_ERROR:
         print('history_deal_list_query error: ', data)
         break
+    
     end_date -= timedelta(days=180)
     sleep(2)
 
