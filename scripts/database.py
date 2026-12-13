@@ -46,10 +46,10 @@ while start_date < end_date:
         
         existing_ids = pd.read_sql("SELECT deal_id FROM past_transactions", conn)["deal_id"]
         
-        if existing_ids.empty:
-            break
-        
         new_rows = entry[~entry["deal_id"].isin(existing_ids)]
+        
+        if new_rows.empty:
+            break
         
         new_rows.to_sql(
             name = "past_transactions",
