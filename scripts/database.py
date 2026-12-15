@@ -18,8 +18,6 @@ timestamp TEXT
 );
 """)
 
-conn = sqlite3.connect("historical_transactions.db")
-cursor = conn.cursor()
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS funding_history(
 id INTEGER PRIMARY KEY,
